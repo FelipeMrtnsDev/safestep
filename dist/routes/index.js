@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { authRouter } from './auth.routes.js';
+import { newsRouter } from './news.routes.js';
+import { paymentRouter } from './payment.routes.js';
+import { curationRouter } from './curation.routes.js';
+import { tensionRouter } from './tension.routes.js';
+const router = Router();
+router.use('/api/auth', authRouter);
+router.use('/api/news', newsRouter);
+router.use('/api/payments', paymentRouter);
+router.use('/api/curation', curationRouter);
+router.use('/api/tension', tensionRouter);
+export { router };

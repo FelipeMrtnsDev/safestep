@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { NewsController } from '../controllers/NewsController.js';
+import { authMiddleware } from '../middlewares/authMiddleware.js';
+import { subscriptionMiddleware } from '../middlewares/subscriptionMiddleware.js';
+const newsRouter = Router();
+const newsController = new NewsController();
+newsRouter.get('/tags', newsController.listTags);
+newsRouter.get('/', authMiddleware, subscriptionMiddleware, newsController.list);
+newsRouter.post('/reset', authMiddleware, newsController.resetAndRepopulate);
+export { newsRouter };
